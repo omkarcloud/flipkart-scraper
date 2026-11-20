@@ -1,0 +1,10 @@
+services:
+  flipkart-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Optional: Flipkart's API answers home and cloud IPs alike, so leave this unset.
+      # - FLIPKART_PROXY=http://user:pass@host:port
